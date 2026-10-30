@@ -11,7 +11,17 @@
 
 ---
 
-## Executive Summary & Production Engineering Thesis
+## Executive Summary: Architecture & Systemic Value
+
+| Dimension | Architectural Implementation & Strategic Value |
+| :--- | :--- |
+| **The Business Problem** | **Alert Fatigue, GPU Idle Burn & Over-Privileged Automation:** At 10,000+ node scale across EKS, AKS, and GKE, static threshold alerting drives on-call burnout, co-locating I/O-heavy agent orchestration on GPU nodes wastes 60%+ of accelerator capacity, and standing `cluster-admin` self-healing controllers violate enterprise zero-trust compliance. |
+| **The Architectural Invariant** | **Multi-Window Burn Gating & Ephemeral JIT Remediation:** Enforces Google SRE multi-window error-budget burn detection (`14.4x` 1h / `6.0x` 6h), strictly decouples elastic CPU orchestration pools from high-utilization GPU inference nodes, and executes all cluster mutations exclusively via scoped 60-second OIDC Just-In-Time (JIT) tokens. |
+| **The Economic & Risk Impact** | **Zero Standing Privileges & High-Utilization Accelerator Pools:** Eliminates permanent privileged credentials across multi-cloud fleets, grounds incident triage in ChromaDB vector retrieval with cross-encoder reranking, and prevents GPU idle waste during external tool and network I/O waits. |
+
+---
+
+## Production Engineering Context
 
 At cloud scale across 10,000+ compute nodes, infrastructure reliability cannot be maintained through static threshold alarms, manual runbook execution, or monolithic GPU-bound agent loops. Distributed microservices and AI inference workloads running across managed Kubernetes clusters (AWS EKS, Azure AKS, Google GKE) exhibit non-linear failure modes where telemetry spikes are symptoms rather than root causes.
 
