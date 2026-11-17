@@ -1,6 +1,6 @@
-# Kube-SRE-Vantage: Autonomous Infrastructure Reliability & Zero-Trust Control Plane
+# Kube-SRE-Vantage: Closed-Loop Kubernetes SRE & Zero-Trust Remediation Prototype
 
-> **Enterprise framework for Kubernetes Production Engineering: closed-loop OpenTelemetry observability, decoupled CPU/GPU agent orchestration, RAG-assisted SLO burn prediction, and Zero-Trust autonomous remediation across AKS, EKS, and GKE.**
+> **Open-source architectural prototype for Kubernetes Production Engineering: combining OpenTelemetry anomaly correlation, decoupled CPU/GPU agent orchestration, RAG-assisted SLO burn prediction, and short-lived Just-In-Time (JIT) scoped remediation tokens.**
 
 [![Kubernetes: 1.28+](https://img.shields.io/badge/Kubernetes-1.28%2B-blue.svg)](https://kubernetes.io/)
 [![Telemetry: OpenTelemetry](https://img.shields.io/badge/Telemetry-OpenTelemetry%20(OTel)-orange.svg)](https://opentelemetry.io/)
