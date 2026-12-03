@@ -11,13 +11,13 @@
 
 ---
 
-## Executive Summary: Architecture & Systemic Value
+## Architecture Overview
 
-| Dimension | Architectural Implementation & Strategic Value |
+| Dimension | Architectural Implementation & Value |
 | :--- | :--- |
-| **The Business Problem** | **Alert Fatigue, GPU Idle Burn & Over-Privileged Automation:** At 10,000+ node scale across EKS, AKS, and GKE, static threshold alerting drives on-call burnout, co-locating I/O-heavy agent orchestration on GPU nodes wastes 60%+ of accelerator capacity, and standing `cluster-admin` self-healing controllers violate enterprise zero-trust compliance. |
-| **The Architectural Invariant** | **Multi-Window Burn Gating & Ephemeral JIT Remediation:** Enforces Google SRE multi-window error-budget burn detection (`14.4x` 1h / `6.0x` 6h), strictly decouples elastic CPU orchestration pools from high-utilization GPU inference nodes, and executes all cluster mutations exclusively via scoped 60-second OIDC Just-In-Time (JIT) tokens. |
-| **The Economic & Risk Impact** | **Zero Standing Privileges & High-Utilization Accelerator Pools:** Eliminates permanent privileged credentials across multi-cloud fleets, grounds incident triage in ChromaDB vector retrieval with cross-encoder reranking, and prevents GPU idle waste during external tool and network I/O waits. |
+| **The Problem** | **Alert Fatigue, GPU Idle Burn & Over-Privileged Automation:** At multi-cluster scale across EKS, AKS, and GKE, static threshold alerting drives on-call burnout, co-locating I/O-heavy agent orchestration on GPU nodes wastes 60%+ of accelerator capacity, and standing `cluster-admin` self-healing controllers violate enterprise zero-trust compliance. |
+| **The Architectural Invariant** | **Multi-Window Burn Gating & Ephemeral JIT Remediation:** Enforces multi-window error-budget burn detection (`14.4x` 1h / `6.0x` 6h), strictly decouples elastic CPU orchestration pools from high-utilization GPU inference nodes, and executes all cluster mutations exclusively via scoped 60-second OIDC Just-In-Time (JIT) tokens. |
+| **The Target Outcome** | **Zero Standing Privileges & Higher Accelerator Utilization:** Eliminates permanent privileged credentials across multi-cloud fleets, grounds incident triage in ChromaDB vector retrieval with similarity abstention, and prevents GPU idle waste during external tool and network I/O waits. |
 
 ---
 
@@ -66,7 +66,7 @@ In production agentic and SRE platforms, co-locating workflow orchestration with
 
 ```mermaid
 flowchart TD
-    subgraph K8sFleet["Managed Kubernetes Fleet (EKS / AKS / GKE — 10,000+ Nodes)"]
+    subgraph K8sFleet["Managed Kubernetes Fleet (EKS / AKS / GKE)"]
         Workload["Workload Pods & Services"] -->|Metrics & Traces| OTelDaemon["OpenTelemetry Collector Daemon"]
         K8sAPI["Kubernetes Control Plane API"] <-->|Watch / Mutate| KopfCtrl["Remediation Operator (CPU Node Pool)"]
     end
@@ -108,7 +108,7 @@ flowchart TD
 - Emits operator-verified root cause summaries explaining the mechanical origin of an anomaly.
 
 ### 4. Zero-Trust Security Engine (`agents/security_agent.py`)
-- Designed to satisfy **Google Staff Security Engineering** and SOC2 Type II compliance mandates:
+- Built around OIDC Workload Identity, least-privilege Kubernetes RBAC, and SOC 2 Type II auditability:
 - **Just-In-Time (JIT) Privilege Brokering:** Remediation controllers hold zero standing `cluster-admin` rights. Scoped tokens are issued ephemerally for the exact duration of a remediation action (drain/restart) and revoked immediately upon completion.
 - **Threat Model to SLI Correlation:** Distinguishes infrastructure degradation from active adversarial conditions (e.g., credential stuffing spikes vs. connection pool leaks).
 
@@ -179,7 +179,7 @@ spec:
 
 ```text
 kube-sre-vantage/
-├── README.md                      # Executive Platform Specification
+├── README.md                      # Architecture & Prototype Specification
 ├── PROPOSAL.md                    # Technical RFC & Architecture Motivation
 ├── main.py                        # Service entry point & loop runner
 ├── requirements.txt               # Dependencies (opentelemetry, litellm, chromadb)
@@ -223,7 +223,7 @@ Remediation Status:   Kopf operator recycled pod 'checkout-db-replica-3'.
 ### 1. Environment Setup
 
 ```bash
-cd Infra/kube-sre-vantage
+cd kube-sre-vantage
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
